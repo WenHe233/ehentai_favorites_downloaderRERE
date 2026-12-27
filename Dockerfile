@@ -7,6 +7,7 @@ COPY VERSION /src/VERSION
 RUN npm run build
 
 FROM python:3.13-slim-bookworm
+LABEL org.opencontainers.image.licenses="LicenseRef-MITNC-1.1"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 EFDRR_RESOURCE_ROOT=/app EFDRR_DATA_ROOT=/app/userdata
 WORKDIR /app
 COPY backend/requirements.txt /app/backend/requirements.txt
